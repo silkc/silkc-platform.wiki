@@ -171,8 +171,16 @@ As a training-recommendation platform, this table is kind of essential to the pl
 | occupation_id            | int(11)                               | YES  | MUL | NULL    | Link to occupation.id |
 | name                     | varchar(255)                          | NO   |     | NULL    | Name of the training |
 | location                 | varchar(255)                          | YES  |     | NULL    | Textual description of the location |
+| longitude                | varchar(255)                          | YES  |     | NULL    | Longitude |
+| latitude                 | varchar(255)                          | YES  |     | NULL    | Latitude |
+| duration_details         | varchar(255)                          | YES  |     | NULL    | Textual description of the duration. |
+| duration_value           | int(10) unsigned                      | YES  |     | NULL    | Numeric duration ("4" if "4 days") |
+| duration_time_to_seconds | int(11)                               | YES  |     | NULL    | Numeric duration *in seconds* |
+| duration_unity           | enum('hours','days','weeks','months') | YES  |     | NULL    | Numeric duration scale (hours, days, weeks or months) |
 | description              | longtext                              | YES  |     | NULL    | Description of the training. |
 | price                    | double                                | YES  |     | NULL    | The cost of the training. |
+| currency                 | enum('euro','złoty')                  | YES  |     | NULL    | Currency in which the cost is expressed. |
+| language                 | enum('en','fr','it','pl')             | YES  |     | NULL    | Main language in which the training is provided. |
 | created_at               | datetime                              | YES  |     | NULL    | Timestamp. |
 | start_at                 | datetime                              | YES  |     | NULL    | At what date the training session starts. |
 | end_at                   | datetime                              | YES  |     | NULL    | At what date the training session ends. |
@@ -183,21 +191,14 @@ As a training-recommendation platform, this table is kind of essential to the pl
 | url                      | varchar(255)                          | YES  |     | NULL    | URL for more info. |
 | files                    | varchar(255)                          | YES  |     | NULL    | Attached file. |
 | score                    | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
+| max_score                | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
 | completion               | int(10) unsigned                      | NO   |     | 0       | Percentage of completion of training fields |
+| avg_mark                 | double                                | YES  |     | NULL    | Hydrated dynamic fields for advanced search |
+| total_mark               | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
 | is_validated             | tinyint(1)                            | NO   |     | 0       | Whether this training has been approved by an admin. |
 | validated_at             | datetime                              | YES  |     | NULL    | Timestamp. |
 | is_rejected              | tinyint(1)                            | NO   |     | 0       | Whether this training has been rejected by an admin. |
 | rejected_at              | datetime                              | YES  |     | NULL    | Timestamp. |
-| longitude                | varchar(255)                          | YES  |     | NULL    | Longitude |
-| latitude                 | varchar(255)                          | YES  |     | NULL    | Latitude |
-| duration_details         | varchar(255)                          | YES  |     | NULL    | Textual description of the duration. |
-| duration_value           | int(10) unsigned                      | YES  |     | NULL    | Numeric duration ("4" if "4 days") |
-| duration_time_to_seconds | int(11)                               | YES  |     | NULL    | Numeric duration *in seconds* |
-| duration_unity           | enum('hours','days','weeks','months') | YES  |     | NULL    | Numeric duration scale (hours, days, weeks or months) |
-| currency                 | enum('euro','złoty')                  | YES  |     | NULL    | Currency in which the cost is expressed. |
-| max_score                | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
-| avg_mark                 | double                                | YES  |     | NULL    | Hydrated dynamic fields for advanced search |
-| total_mark               | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
 | distance                 | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
 
 ## training_feedback
@@ -282,13 +283,11 @@ This stable stores the relationship between a training and skills, both in terms
 | is_suspended          | tinyint(1)       | NO   |     | 0                   | Whether this account has been suspended. |
 | is_suspected          | tinyint(1)       | NO   |     | 0                   | Whether this account has been marked as suspicious (likely SPAM account that should be suspended, but still waiting for confirmation). |
 | is_searches_kept      | tinyint(1)       | NO   |     | 1                   | Whether we keep searches history for this user. |
-| code                  | int(10) unsigned | YES  |     | NULL                | Code sent by e-mail to validate the account |
-| code_created_at       | datetime         | YES  |     | NULL                | Timestamp. |
 | is_listening_position | tinyint(1)       | NO   |     | 1                   | Whether this user is open to job offers. |
 | up_to_distance        | int(10) unsigned | YES  |     | NULL                | Up to what distance (in km) this user is ready to drive/walk to work. |
 | professional_experience | INT(10)        | YES  |     | NULL                |                 |
-| code                    | INT(10)        | YES  |     | NULL                |                 |
-| code_created_at         | DATETIME       | YES  |     | NULL                |                 |
+| code                  | int(10) unsigned | YES  |     | NULL                | Code sent by e-mail to validate the account |
+| code_created_at       | datetime         | YES  |     | NULL                | Timestamp. |
 
 
 ## user_activity
