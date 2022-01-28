@@ -103,17 +103,12 @@ This table defines records of positions/vacancies available and registered and p
 | score         | int(10) unsigned      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
 | max_score     | int(10) unsigned      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
 | completion    | int(10) unsigned      | NO   |     | 0       | Percentage of completion of training fields |
+| is_visible    | tinyint(1)            | NO   |     | 1       | Whether this offer is published for other users to see or... not yet. |
 | is_validated  | tinyint(1)            | NO   |     | 0       | Whether this position has been validated or not. |
 | validated_at  | datetime              | YES  |     | NULL    | Timestamp. |
 | is_rejected   | tinyint(1)            | NO   |     | 0       | Whether this position has been rejected by an admin or not. |
 | rejected_at   | datetime              | YES  |     | NULL    | Timestamp. |
 | distance      | int(10) unsigned      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
-| is_visible    | tinyint(1)            | NO   |     | 1       | Whether this offer is published for other users to see or... not yet. |
-| is_validated  | TINYINT(1)            | YES  |     | NULL | |
-| validated_at  | DATETIME              | YES  |     | NULL    |      |
-| is_rejected   | TINYINT(1)            | YES  |     | NULL | |
-| rejected_at   | DATETIME              | YES  |     | NULL    | |
-| distance      | INT(10)               | YES  |     | NULL    | Champs dynamique pour calcul de pondération lors d'une recherche de formation |
 
 ## position_skill
 
