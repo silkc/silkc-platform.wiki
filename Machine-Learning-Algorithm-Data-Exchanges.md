@@ -21,6 +21,8 @@ There are 2 topics, one major, one minor, for which we expect insightful results
 
 ## Feeding user data to ML
 
+Data sent as a request to the inference API.
+
 Based on the information we collect from the final users, we can provide the ML algorithm with the following information.
 
 | Info | Description (optional)  |
