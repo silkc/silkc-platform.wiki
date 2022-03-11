@@ -2,11 +2,30 @@ Due to the huge amount of (non-intrusive) data we expect to collect through this
 
 This document describes the information we expect to provide the ML algorithm and what we expect in return.
 
-There are 2 topics, one major, one minor, for which we expect insightful results from the ML algorithm: training recommendations and job opportunities matching.
+There are 2 topics, one major, one minor, for which we expect insightful results from the ML algorithm: training recommendations and job opportunities matching. At this time, job opportunities matching is not developed.
+
+Training recommendations can be requested based on a skill ID (we ask for the training sessions that will best match the skill we are looking for), or based on an occupation ID (an occupation being a "career", sort of, that defines a set of skills necessary to get into that occupation).
+
+Initally, we envisionned calling the Machine Learning algorithm to retrain it very frequently (see deprecated "Feeding training data to ML" section below), but this has been discarded. The model training will connect to the database, issue queries to the database, and train on the new data it finds there. As such, the complexity of the data collection has been delegated to the ML algo (search https://github.com/silkc/silkc-machine-learning for "data_aggregator.py" files).
 
 # Training recommendations
 
-## Feeding training data to ML
+## Obtaining insightful data back from ML
+
+The ML algo is good for certain types of operations, but others should be managed by this application.
+For example, preferences, set as filters in the search form, should only apply to the results returned by the ML algo. The ML should not try to understand those filters, as they cannot be applied to generic data (which are the objectives of training a model).
+
+The application should also check whether the skill or occupation searched for has already been acquired by the user. If so, it might be useless to search for a training to acquire that skill or occupation.
+
+Finally, the application should send the skill or occupation we are looking for (a numerical ID) together with some user details from the user searching for this. These user details will allow the ML algo to search for proximities with other users.
+
+The following user data should be sent:
+* date_of_birth
+* address (this is only a city name, country name)
+* up_to_distance (in km; although the ML will not locate cities, getting an idea of how far a person is willing to travel might give a hint of other users having set the same number)
+* professional_experience (indicates how much of a veteran the user is in its professional career and find affinities with other users)
+
+## Deprecated: Feeding training data to ML
 
 | Info | Description (optional)  |
 | ---- | ----------------------- |
@@ -19,7 +38,7 @@ There are 2 topics, one major, one minor, for which we expect insightful results
 | Cost | Float value. At this point, higher prices lowers preferences, but this might change in the future to be a more precise indicator based on the price of other trainings with similar skills acquired or required. |
 | Duration in hours | Integer value. At this point, we consider a higher duration as lowering the preference for this training. Might change in the future. |
 
-## Feeding user data to ML
+## Deprecated: Feeding user data to ML
 
 Data sent as a request to the inference API.
 
@@ -43,13 +62,6 @@ Based on the information we collect from the final users, we can provide the ML 
 | Job openings | Details on job openings in this dream occupation. Array of job openings that match the dream occupation or the dream occupation's skills list. This array should also contain the location for the job opening, so that a match can be calculated in terms of distance from the residency. |
 | Professional experience | Number of years since this person started his/her professional life. We assume this will act as a differentiator, over time, for recommended training, but not really at the beginning. |
 
-## Obtaining insightful data back from ML
-
-| Info | Description (optional) |
-|---|---|
-| User ID | Integer value |
-| Recommended training | List (array) of recommend training sessions (by Training ID), accompanied by a level of confidence |
-| # of vacancies | The number of vacancies for this dream ocupation currently opened, by distance from the user |
 
 # Job vacancies
 
