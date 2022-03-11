@@ -20,7 +20,8 @@ The application should also check whether the skill or occupation searched for h
 Finally, the application should send the skill or occupation we are looking for (a numerical ID) together with some user details from the user searching for this. These user details will allow the ML algo to search for proximities with other users.
 
 The following user data should be sent:
-* date_of_birth
+* skill or occupation id
+* date_of_birth (of the user launching the search)
 * address (this is only a city name, country name)
 * up_to_distance (in km; although the ML will not locate cities, getting an idea of how far a person is willing to travel might give a hint of other users having set the same number)
 * professional_experience (indicates how much of a veteran the user is in its professional career and find affinities with other users)
