@@ -16,6 +16,7 @@ Find out more about the SILKC Path project at http://silkc-project.website/
 * [[Data dictionary]]
 * [[Machine Learning Algorithm Data Exchanges]]
 * [[Additional language support]]
+* [[UI mockups]]
 
 # User guides
 
