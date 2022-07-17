@@ -1,0 +1,1 @@
+The installation guide is available as a [README.md file](https://github.com/silkc/silkc-platform/README.md) in the project's root folder.
