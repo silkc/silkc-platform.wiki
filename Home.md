@@ -15,6 +15,7 @@ Find out more about the SILKC Path project at http://silkc-project.website/
 * [[Importing institutions and training]]
 * [[Data dictionary]]
 * [[Machine Learning Algorithm Data Exchanges]]
+* [[Additional language support]]
 
 # User guides
 
