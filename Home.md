@@ -21,8 +21,10 @@ Find out more about the SILKC Path project at http://silkc-project.website/
 # User guides
 
 * [[Installation guide]]
+* [[Users guide]]
 * [[Administrators guide]]
 * [[Training providers guide]]
+* [[Recruiters guide]]
 
 DISCLAIMER: This project has been funded with support from the European Commission.
 This publication reflects the views only of the author, and the Commission cannot be held responsible for any use which may be made of the information contained therein.
