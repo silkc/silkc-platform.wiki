@@ -1,0 +1,1 @@
+The procedure to add support for a new language is described in the [translations/ADD_LOCALE.md](https://github.com/silkc/silkc-platform/blob/master/translations/ADD_LOCALE.md) file. Please check it out directly.
