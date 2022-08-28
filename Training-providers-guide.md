@@ -13,6 +13,14 @@ Three weeks later, she returns to the application because the training has ended
 
 ## Training provider guide
 
+Training providers register simply by clicking "Sign In" then selecting the "Institution" icon.
+
+![silkc-anon-sign-up](https://user-images.githubusercontent.com/609839/187091232-41a1c59f-2a9b-4a1c-8815-333476241d7e.png)
+
+The profile form is relatively short and data can be edited later on.
+
+![silkc-anon-sign-up-instit](https://user-images.githubusercontent.com/609839/187091241-0f183f30-5932-46b3-a7a9-071f1bae6cda.png)
+
 The training provider can simply edit its own profile, which is important for users to find the institution information when relevant.
 
 ![silkc-instit-profile-edit](https://user-images.githubusercontent.com/609839/187091047-92d662f7-ef9f-4ced-91d9-554a817bf05f.png)
