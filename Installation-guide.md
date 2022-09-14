@@ -2,11 +2,11 @@ The installation guide is available as a [README.md file](https://github.com/sil
 
 Although the README file mentions software requirements, it doesn't (intentionally) mention hardware requirements, because those will vary highly between setups, based on the number of users and the amount of data the system has to support.
 
-h2. Web Application
+## Web Application
 
 On the web application part, the hardware requirements will vary based on the number of users. Mostly the "simultaneously online" users, as this represents the highest hardware requirement.
 
-h3. Base (testing) system
+### Base (testing) system
 
 A simple test setup can be composed of a virtual machine with the following resources for the whole system (web server + database):
 * 1vCPU
@@ -14,7 +14,7 @@ A simple test setup can be composed of a virtual machine with the following reso
 * 10GB disk space
 * 10mbps connectivity
 
-h3. Production system
+### Production system
 
 For a system in production with around 100 simultaneous users, a virtual machine with the following resources for the whole system (web server + database) should be enough:
 * 8vCPU
@@ -24,7 +24,7 @@ For a system in production with around 100 simultaneous users, a virtual machine
 
 This is without specific optimizations.
 
-h2. Machine Learning
+## Machine Learning
 
 The Machine Learning algorithm is currently planned to train the model every day (at night). This is the most resource-hungry process, but due to our lack of considerable data at this time, it is complex to estimate the hardware requirements for this task.
 
@@ -36,3 +36,4 @@ It is necessary to have a minimum, though, to run the memory-hungry process and 
 * 20GB disk space
 * 10mbps connectivity
 
+With time, the most important hardware element to increase will be processing power (moving from CPUs to GPUs and increasing the quantity or computing power of those).
